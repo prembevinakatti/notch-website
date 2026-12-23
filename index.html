@@ -1148,45 +1148,127 @@
     }
     .arc-dt-ghost:hover { border-color: rgba(56,189,248,0.5); background: rgba(56,189,248,0.1); }
 
-    /* Right column: Full-size dark glass interactive laptop stage */
-    .arc-dt-right { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
-    .arc-live-wrap {
-      width: min(100%, 640px); border-radius: 26px; overflow: hidden;
-      background: #0a0c13;
-      border: 1px solid rgba(255,255,255,0.12);
-      box-shadow: 0 40px 100px -28px rgba(0,0,0,0.9), 0 0 80px -30px rgba(56,189,248,0.34);
+    /* Right column: Complete realistic Space-Black Aluminum Laptop with live interactive notch */
+    .arc-dt-right { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-width: 0; }
+    .dt-laptop {
+      position: relative; width: min(100%, 660px);
+      display: flex; flex-direction: column; align-items: center;
+      filter: drop-shadow(0 44px 72px rgba(0,0,0,0.86));
     }
-    .arc-live-top {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 18px; border-bottom: 1px solid rgba(255,255,255,0.08);
-      background: rgba(255,255,255,0.02);
-      font-family: "JetBrains Mono", monospace; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #7dd3fc;
+    .dt-lid {
+      position: relative; width: 100%;
+      border-radius: 22px 22px 4px 4px;
+      padding: 10px 10px 20px;
+      background: linear-gradient(180deg, #353b4a 0%, #171b25 11%, #0d1018 92%, #080a0f 100%);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.94);
+      box-shadow: 0 0 88px -28px rgba(56, 189, 248, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.24);
     }
-    .arc-live-wall {
-      position: relative; padding: 0 22px 28px;
-      background: var(--nn-wall) center 72% / cover no-repeat;
+    .dt-screen {
+      position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 368px;
+      overflow: hidden; border-radius: 13px 13px 3px 3px;
+      background: var(--nn-wall) center 68% / cover no-repeat;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11);
+      display: flex; flex-direction: column; align-items: center;
+      padding-bottom: 44px;
     }
-    .arc-live-wall::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(180deg, rgba(6,8,14,0.38) 0%, rgba(6,8,14,0.22) 48%, rgba(5,6,10,0.82) 100%);
+    .dt-screen::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background: linear-gradient(180deg, rgba(6,8,14,0.34) 0%, rgba(6,8,14,0.10) 48%, rgba(5,6,10,0.68) 100%);
+    }
+    .dt-screen::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 6;
+      background: linear-gradient(118deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.015) 18%, transparent 32%, transparent 100%);
+    }
+    .dt-bar-l, .dt-bar-r {
+      position: absolute; bottom: 15px; z-index: 3; pointer-events: none;
+      font-family: "JetBrains Mono", monospace; font-size: 8.5px; font-weight: 500;
+      letter-spacing: 0.1em; color: rgba(245,245,247,0.68);
+      text-shadow: 0 1px 6px rgba(0,0,0,0.65);
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .dt-bar-l { left: 16px; }
+    .dt-bar-r { right: 16px; }
+    .dt-bar-r i { width: 5px; height: 5px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+    .dt-notch {
+      position: relative; z-index: 5; width: calc(100% - 34px); max-width: 576px;
+      background: #000; border-radius: 0 0 22px 22px;
+      border: 1px solid rgba(125,211,252,0.40); border-top: 0;
+      box-shadow: 0 22px 54px rgba(0,0,0,0.82), 0 0 32px -10px rgba(56,189,248,0.44);
+      padding: 7px 15px 14px;
+      transition: background-color 0.25s, border-color 0.25s;
+    }
+    .dt-notch[data-theme="light"] {
+      background: #f6f7fb; border-color: rgba(15,23,42,0.18);
+    }
+    .dt-notch::before, .dt-notch::after {
+      content: ""; position: absolute; top: 0; width: 12px; height: 12px; pointer-events: none;
+    }
+    .dt-notch::before { left: -12px; background: radial-gradient(circle at 0 100%, transparent 11.5px, #000 12px); }
+    .dt-notch::after { right: -12px; background: radial-gradient(circle at 100% 100%, transparent 11.5px, #000 12px); }
+    .dt-notch[data-theme="light"]::before { background: radial-gradient(circle at 0 100%, transparent 11.5px, #f6f7fb 12px); }
+    .dt-notch[data-theme="light"]::after { background: radial-gradient(circle at 100% 100%, transparent 11.5px, #f6f7fb 12px); }
+    .dt-cam {
+      width: 6px; height: 6px; border-radius: 50%; margin: 0 auto 8px;
+      background: radial-gradient(circle at 38% 36%, #7dd3fc 0%, #0f172a 52%, #020617 100%);
+      box-shadow: 0 0 0 1.5px rgba(255,255,255,0.08), 0 0 8px rgba(56,189,248,0.45);
     }
     .arc-live-box {
       position: relative; z-index: 2;
-      border-radius: 0 0 22px 22px; background: #000;
-      border: 1px solid rgba(125,211,252,0.36); border-top: 0;
-      padding: 16px 18px;
-      box-shadow: 0 22px 54px rgba(0,0,0,0.75);
       --n-bg: #000; --n-f1: rgba(255,255,255,0.07); --n-f2: rgba(255,255,255,0.12); --n-f3: rgba(255,255,255,0.18);
       --n-sep: rgba(255,255,255,0.10); --n-fg: rgba(255,255,255,0.96); --n-fg2: rgba(255,255,255,0.64); --n-fg3: rgba(255,255,255,0.44);
       --n-green: #22c55e; --n-red: #fb7185; --n-amber: #f59e0b; --n-yellow: #fde047; --n-link: #38bdf8; --n-eye: #fff;
       color: var(--n-fg);
     }
     .arc-live-box[data-theme="light"] {
-      background: #f6f7fb;
+      background: transparent;
       --n-bg: #f6f7fb; --n-f1: rgba(15,23,42,0.06); --n-f2: rgba(15,23,42,0.11); --n-f3: rgba(15,23,42,0.17); --n-sep: rgba(15,23,42,0.12);
       --n-fg: rgba(15,23,42,0.94); --n-fg2: rgba(15,23,42,0.68); --n-fg3: rgba(15,23,42,0.48);
       --n-green: #16a34a; --n-red: #e11d48; --n-amber: #d97706; --n-yellow: #ca8a04; --n-link: #0284c7; --n-eye: #0f172a;
     }
+    .dt-os-dock {
+      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 3;
+      display: flex; align-items: center; gap: 9px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(10, 14, 22, 0.62); border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(10px); pointer-events: none;
+    }
+    .dt-os-dock i { width: 12px; height: 12px; border-radius: 4px; display: block; opacity: 0.92; box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
+    .dt-chin-lbl {
+      position: absolute; left: 0; right: 0; bottom: 4.5px; text-align: center; pointer-events: none;
+      font-family: "JetBrains Mono", monospace; font-size: 8px; font-weight: 500;
+      letter-spacing: 0.24em; text-transform: uppercase; color: rgba(125,211,252,0.58);
+    }
+    .dt-base {
+      position: relative; width: 112%; height: 20px; flex-shrink: 0;
+      border-radius: 2px 2px 16px 16px;
+      background: linear-gradient(180deg, #565e72 0%, #2d3342 18%, #181c26 58%, #0a0c12 92%, #050609 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.36),
+        inset 0 -1px 0 rgba(0,0,0,0.94),
+        0 20px 38px -10px rgba(0,0,0,0.92);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .dt-base::before {
+      content: ""; position: absolute; left: 10%; right: 10%; top: 0; height: 2.5px;
+      background: rgba(0,0,0,0.86); border-radius: 0 0 2px 2px;
+    }
+    .dt-base::after {
+      content: ""; position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+      width: 82px; height: 7.5px; border-radius: 0 0 7px 7px;
+      background: linear-gradient(180deg, #080a0f 0%, #161a24 72%, #2a3040 100%);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.92), 0 1px 0 rgba(255,255,255,0.16);
+    }
+    .dt-floor {
+      width: 96%; height: 28px; margin-top: -6px; pointer-events: none;
+      background: radial-gradient(50% 50% at 50% 42%, rgba(56,189,248,0.22), rgba(168,85,247,0.09) 48%, transparent 76%);
+    }
+    .dt-hint {
+      font-family: "JetBrains Mono", monospace; font-size: 9.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(125,211,252,0.72);
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .dt-hint i { width: 5.5px; height: 5.5px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
 
     /* =====================================================================
        PRIVACY VAULT (#privacy) — INTERACTIVE DARK GLASS SLABS
@@ -1348,8 +1430,19 @@
       .arc-arr-r { left: auto; right: 16px; }
       .arc-foot { left: 16px; right: 16px; bottom: 18px; gap: 8px; }
       .arc-foot .arc-lbl { font-size: 8px; letter-spacing: 0.08em; white-space: nowrap; }
-      .arc-dt-grid { grid-template-columns: 1fr; padding: 84px 18px 44px; gap: 28px; }
+      .arc-dt-grid { grid-template-columns: 1fr; padding: 84px 16px 44px; gap: 28px; }
       .arc-dt-right { order: -1; }
+      .dt-lid { border-radius: 16px 16px 3px 3px; padding: 6px 6px 15px; }
+      .dt-screen { aspect-ratio: auto; min-height: 310px; border-radius: 10px 10px 2px 2px; padding-bottom: 42px; }
+      .dt-notch { width: calc(100% - 14px); max-width: none; padding: 6px 9px 10px; border-radius: 0 0 16px 16px; overflow-x: auto; }
+      .dt-notch::before, .dt-notch::after { width: 8px; height: 8px; }
+      .dt-notch::before { left: -8px; background: radial-gradient(circle at 0 100%, transparent 7.5px, #000 8px); }
+      .dt-notch::after { right: -8px; background: radial-gradient(circle at 100% 100%, transparent 7.5px, #000 8px); }
+      .dt-bar-l, .dt-bar-r { display: none; }
+      .dt-base { width: 108%; height: 13px; border-radius: 2px 2px 10px 10px; }
+      .dt-base::after { width: 54px; height: 5px; }
+      .dt-os-dock { padding: 4px 10px; gap: 7px; }
+      .dt-os-dock i { width: 9px; height: 9px; border-radius: 3px; }
       .arc-dt-ttl { font-size: 40px; }
       .arc-dt-brand { display: none; }
       .arc-dt-close { left: 18px; top: 18px; }
@@ -1371,6 +1464,33 @@
     .dl-box .h2 { margin-top: 8px; }
     .dl-box .lede { margin-top: 14px; max-width: 540px; }
     .dl-box .btns { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .dl-stats {
+      margin-top: 26px; display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: stretch;
+      border-radius: 18px; overflow: hidden;
+      background: rgba(8, 11, 18, 0.72); border: 1px solid rgba(255,255,255,0.09);
+      backdrop-filter: blur(10px);
+    }
+    .dl-stat {
+      padding: 13px 26px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      border-right: 1px solid rgba(255,255,255,0.07); min-width: 148px;
+    }
+    .dl-stat:last-child { border-right: 0; }
+    .dl-stat b {
+      font-family: "Inter Tight", sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fff, #7dd3fc); -webkit-background-clip: text; background-clip: text; color: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+    .dl-stat span {
+      font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim);
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .dl-stat span i { width: 5.5px; height: 5.5px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+    .dl-rel-note { margin-top: 12px; font-family: "JetBrains Mono", monospace; font-size: 10px; color: rgba(125,211,252,0.72); letter-spacing: 0.06em; min-height: 14px; }
+    @media (max-width: 640px) {
+      .dl-stats { width: 100%; }
+      .dl-stat { flex: 1 1 33%; min-width: 96px; padding: 11px 10px; }
+      .dl-stat b { font-size: 18px; }
+    }
 
     footer.foot { margin-top: 84px; padding: 52px 0 36px; border-top: 1px solid var(--line); }
     .foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 36px; align-items: start; }
@@ -1441,7 +1561,7 @@
               <span class="brand-txt">Nano<span class="nt">Notch</span></span>
             </a>
             <div class="navr">
-              <a class="get" href="https://github.com/prembevinakatti/notch-website/releases/latest" target="_blank" rel="noreferrer">Download</a>
+              <a class="get js-dl-btn" href="https://github.com/prembevinakatti/notch-website/releases/latest" target="_blank" rel="noreferrer">Download</a>
             </div>
           </div>
         </div>
@@ -1474,7 +1594,7 @@
               <span id="nd-play-lbl">Pause Music</span>
             </button>
             <button type="button" class="nd-chip" id="nd-greet-btn">Say Hi</button>
-            <a class="nd-dl" href="https://github.com/prembevinakatti/notch-website/releases/latest" target="_blank" rel="noreferrer">Get v1.0.0 →</a>
+            <a class="nd-dl js-dl-btn" href="https://github.com/prembevinakatti/notch-website/releases/latest" target="_blank" rel="noreferrer">Get v1.0.0 →</a>
           </div>
         </div>
       </div>
@@ -1520,7 +1640,7 @@
             </svg>
           </h1>
           <div class="hero-btns">
-            <a class="btn btn-w" id="hero-cta-dl" href="https://github.com/prembevinakatti/notch-website/releases/latest" target="_blank" rel="noreferrer">Download for Windows</a>
+            <a class="btn btn-w js-dl-btn" id="hero-cta-dl" href="https://github.com/prembevinakatti/notch-website/releases/latest" target="_blank" rel="noreferrer">Download for Windows</a>
             <a class="btn btn-g" href="#features">Explore all 15 modules <span class="arr-x">→</span></a>
           </div>
           <div class="hero-pill-bar" id="hero-pill-bar" role="button" tabindex="0" aria-label="Trigger notch shortcut preview">
@@ -1687,21 +1807,37 @@
           <div class="arc-dt-m"><p class="arc-dt-syn" id="arc-dt-syn"></p></div>
           <div class="arc-dt-m"><span class="arc-dt-cred">● Included free in NanoNotch v1.0.0 · Windows 10 &amp; 11</span></div>
           <div class="arc-dt-m" style="display:flex;gap:12px;flex-wrap:wrap;padding-top:8px;">
-            <a class="arc-dt-cta" href="https://github.com/prembevinakatti/notch-website/releases/latest" target="_blank" rel="noreferrer">Download v1.0.0 →</a>
+            <a class="arc-dt-cta js-dl-btn" href="https://github.com/prembevinakatti/notch-website/releases/latest" target="_blank" rel="noreferrer">Download v1.0.0 →</a>
             <button type="button" class="arc-dt-ghost" id="arc-dt-next">Next Module →</button>
           </div>
         </div>
 
         <div class="arc-dt-right">
-          <div class="arc-live-wrap">
-            <div class="arc-live-top">
-              <span id="arc-live-lbl">LIVE · INTERACTIVE NOTCH</span>
-              <span style="color:rgba(245,245,247,0.48);">CLICK INSIDE TO TEST</span>
+          <div class="dt-laptop">
+            <div class="dt-lid">
+              <div class="dt-screen">
+                <span class="dt-bar-l" aria-hidden="true">Windows 11</span>
+                <span class="dt-bar-r" aria-hidden="true"><i></i><span class="js-hhmm">18:30</span></span>
+                <div class="dt-notch" id="dt-notch" data-theme="dark">
+                  <div class="dt-cam" aria-hidden="true"></div>
+                  <div class="arc-live-box" id="arc-live-box"></div>
+                </div>
+                <div class="dt-os-dock" aria-hidden="true">
+                  <i style="background:#38bdf8;"></i>
+                  <i style="background:#818cf8;"></i>
+                  <i style="background:#22c55e;"></i>
+                  <i style="background:#f59e0b;"></i>
+                  <i style="background:#fb7185;"></i>
+                  <i style="background:#a855f7;"></i>
+                  <i style="background:#cbd5e1;"></i>
+                </div>
+              </div>
+              <div class="dt-chin-lbl" id="dt-chin-lbl">NANONOTCH · NN-01 · OVERVIEW</div>
             </div>
-            <div class="arc-live-wall">
-              <div class="arc-live-box" id="arc-live-box"></div>
-            </div>
+            <div class="dt-base" aria-hidden="true"></div>
+            <div class="dt-floor" aria-hidden="true"></div>
           </div>
+          <span class="dt-hint"><i></i><span id="arc-live-lbl">LIVE · INTERACT INSIDE THE NOTCH</span></span>
         </div>
       </div>
     </div>
@@ -1800,9 +1936,25 @@
           <h2 class="h2">Make your top edge alive.</h2>
           <p class="lede">14 core tools including Drink Water &amp; Calendar, ambient random greetings, 10 companions, 3 animated eye styles, and synced live lyrics. Free forever in v1.0.0.</p>
           <div class="btns">
-            <a class="btn btn-w" href="https://github.com/prembevinakatti/notch-website/releases/latest" target="_blank" rel="noreferrer">Download NanoNotch_1.0.0 →</a>
-            <a class="btn btn-g" href="https://github.com/prembevinakatti/notch-website" target="_blank" rel="noreferrer">GitHub Releases</a>
+            <a class="btn btn-w js-dl-btn" href="https://github.com/prembevinakatti/notch-website/releases/latest" target="_blank" rel="noreferrer">Download NanoNotch v1.0.0 →</a>
+            <a class="btn btn-g" href="https://github.com/prembevinakatti/notch-website/releases" target="_blank" rel="noreferrer">All Releases</a>
           </div>
+
+          <div class="dl-stats" aria-label="Live release statistics">
+            <div class="dl-stat">
+              <b id="dl-count">—</b>
+              <span><i></i>Total Downloads</span>
+            </div>
+            <div class="dl-stat">
+              <b id="dl-ver">v1.0.0</b>
+              <span>Latest Release</span>
+            </div>
+            <div class="dl-stat">
+              <b>Free</b>
+              <span>14 Core Tools</span>
+            </div>
+          </div>
+          <div class="dl-rel-note" id="dl-rel-note"></div>
 
           <div class="dl-steps">
             <div class="dl-step">
@@ -2813,8 +2965,13 @@
       const renderLiveDetail = () => {
         if (!arcDetailOpen) return;
         const m = FEATURES_META[arcOpenIdx];
-        arcLiveLbl.textContent = `LIVE · ${m.code} · ${m.name.toUpperCase()}`;
-        arcLiveBox.setAttribute("data-theme", resTheme());
+        const th = resTheme();
+        arcLiveLbl.textContent = `LIVE · ${m.code} · ${m.name.toUpperCase()} — CLICK INSIDE TO INTERACT`;
+        const chin = document.getElementById("dt-chin-lbl");
+        if (chin) chin.textContent = `NANONOTCH · ${m.code} · ${m.name.toUpperCase()}`;
+        const dtNotch = document.getElementById("dt-notch");
+        if (dtNotch) dtNotch.setAttribute("data-theme", th);
+        arcLiveBox.setAttribute("data-theme", th);
         arcLiveBox.innerHTML = contentFor(m.key, "ad-" + m.key, m.key);
         wire(arcLiveBox, m.key);
       };
@@ -3419,6 +3576,61 @@
           drawHero(1800);
         } else {
           wakeHero();
+        }
+      })();
+
+      /* Live GitHub Releases total download counter + smart direct NanoNotch .exe link */
+      (async function syncGitHubDownloads() {
+        const countEl = document.getElementById("dl-count");
+        const verEl = document.getElementById("dl-ver");
+        const noteEl = document.getElementById("dl-rel-note");
+        const animateCount = (target) => {
+          if (!countEl) return;
+          if (reduce || target <= 0) { countEl.textContent = target.toLocaleString(); return; }
+          const t0 = performance.now(), dur = 900;
+          const step = (now) => {
+            const p = clamp((now - t0) / dur);
+            const eased = 1 - Math.pow(1 - p, 3);
+            countEl.textContent = Math.round(target * eased).toLocaleString();
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        };
+        try {
+          const res = await fetch("https://api.github.com/repos/prembevinakatti/notch-website/releases", { headers: { Accept: "application/vnd.github+json" } });
+          if (!res.ok) return;
+          const releases = await res.json();
+          if (!Array.isArray(releases)) return;
+          let totalExe = 0;
+          let nanoRel = null;
+          let nanoAsset = null;
+          for (const rel of releases) {
+            const assets = Array.isArray(rel.assets) ? rel.assets : [];
+            for (const a of assets) {
+              const nm = String(a.name || "");
+              if (nm.toLowerCase().endsWith(".exe")) {
+                totalExe += Number(a.download_count) || 0;
+                if (!nanoAsset && nm.toLowerCase().startsWith("nanonotch")) {
+                  nanoRel = rel;
+                  nanoAsset = a;
+                }
+              }
+            }
+          }
+          animateCount(totalExe);
+          if (nanoAsset && nanoAsset.browser_download_url) {
+            if (verEl && nanoRel?.tag_name) verEl.textContent = nanoRel.tag_name;
+            document.querySelectorAll(".js-dl-btn").forEach((el) => {
+              el.setAttribute("href", nanoAsset.browser_download_url);
+              el.setAttribute("download", nanoAsset.name);
+            });
+            if (noteEl) noteEl.textContent = `Direct installer · ${nanoAsset.name}`;
+          } else {
+            if (verEl) verEl.textContent = "v1.0.0";
+            if (noteEl) noteEl.textContent = "Installer publishing soon — check GitHub Releases";
+          }
+        } catch {
+          if (countEl) countEl.textContent = "—";
         }
       })();
     });

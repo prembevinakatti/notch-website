@@ -11,6 +11,17 @@ NanoNotch turns the top-center of Windows 10 & 11 into a calm, living Dynamic No
 - **Attribution & Notices:** [NOTICE.md](NOTICE.md)
 - **Issues & Support:** https://github.com/prembevinakatti/notch-website/issues
 
+<p align="center">
+  <img src="public/preview-laptop.png" width="100%" alt="NanoNotch running on a Windows laptop with interactive Control Center and one-click Bluetooth devices" />
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="public/preview-hero.png" width="100%" alt="NanoNotch launch site hero" /></td>
+    <td width="50%"><img src="public/preview-deck.png" width="100%" alt="NanoNotch 15 free core modules in the interactive 3D display deck" /></td>
+  </tr>
+</table>
+
 ## Current Release — `v1.0.0` (Free Core)
 
 100% free core release with 14 built-in tools:
