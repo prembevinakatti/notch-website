@@ -3580,58 +3580,120 @@
       })();
 
       /* Live GitHub Releases total download counter + smart direct NanoNotch .exe link */
-      (async function syncGitHubDownloads() {
+      (function syncGitHubDownloads() {
         const countEl = document.getElementById("dl-count");
         const verEl = document.getElementById("dl-ver");
         const noteEl = document.getElementById("dl-rel-note");
-        const animateCount = (target) => {
-          if (!countEl) return;
-          if (reduce || target <= 0) { countEl.textContent = target.toLocaleString(); return; }
-          const t0 = performance.now(), dur = 900;
-          const step = (now) => {
-            const p = clamp((now - t0) / dur);
-            const eased = 1 - Math.pow(1 - p, 3);
-            countEl.textContent = Math.round(target * eased).toLocaleString();
-            if (p < 1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
+        const LS_KEY = "nn_dl_stats_v1";
+        let displayedCount = 0;
+        let hasRenderedCount = false;
+        let inFlight = false;
+        let lastFetchAt = 0;
+
+        const readCache = () => {
+          try {
+            const raw = localStorage.getItem(LS_KEY);
+            return raw ? JSON.parse(raw) : null;
+          } catch { return null; }
         };
-        try {
-          const res = await fetch("https://api.github.com/repos/prembevinakatti/notch-website/releases", { headers: { Accept: "application/vnd.github+json" } });
-          if (!res.ok) return;
-          const releases = await res.json();
-          if (!Array.isArray(releases)) return;
-          let totalExe = 0;
-          let nanoRel = null;
-          let nanoAsset = null;
-          for (const rel of releases) {
-            const assets = Array.isArray(rel.assets) ? rel.assets : [];
-            for (const a of assets) {
-              const nm = String(a.name || "");
-              if (nm.toLowerCase().endsWith(".exe")) {
-                totalExe += Number(a.download_count) || 0;
-                if (!nanoAsset && nm.toLowerCase().startsWith("nanonotch")) {
-                  nanoRel = rel;
-                  nanoAsset = a;
-                }
-              }
-            }
-          }
-          animateCount(totalExe);
-          if (nanoAsset && nanoAsset.browser_download_url) {
-            if (verEl && nanoRel?.tag_name) verEl.textContent = nanoRel.tag_name;
+        const writeCache = (data) => {
+          try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch {}
+        };
+
+        const applyLinks = (tag, assetName, url) => {
+          if (url) {
+            if (verEl && tag) verEl.textContent = tag;
             document.querySelectorAll(".js-dl-btn").forEach((el) => {
-              el.setAttribute("href", nanoAsset.browser_download_url);
-              el.setAttribute("download", nanoAsset.name);
+              el.setAttribute("href", url);
+              if (assetName) el.setAttribute("download", assetName);
             });
-            if (noteEl) noteEl.textContent = `Direct installer · ${nanoAsset.name}`;
+            if (noteEl && assetName) noteEl.textContent = `Direct installer · ${assetName}`;
           } else {
             if (verEl) verEl.textContent = "v1.0.0";
             if (noteEl) noteEl.textContent = "Installer publishing soon — check GitHub Releases";
           }
-        } catch {
-          if (countEl) countEl.textContent = "—";
+        };
+
+        const animateCount = (target) => {
+          if (!countEl) return;
+          const from = hasRenderedCount ? displayedCount : 0;
+          hasRenderedCount = true;
+          displayedCount = target;
+          if (reduce || target === from || target <= 0) {
+            countEl.textContent = target.toLocaleString();
+            return;
+          }
+          const t0 = performance.now(), dur = 750;
+          const step = (now) => {
+            const p = clamp((now - t0) / dur);
+            const eased = 1 - Math.pow(1 - p, 3);
+            countEl.textContent = Math.round(from + (target - from) * eased).toLocaleString();
+            if (p < 1) requestAnimationFrame(step);
+            else countEl.textContent = target.toLocaleString();
+          };
+          requestAnimationFrame(step);
+        };
+
+        // Paint cached count immediately so reloads never flash stale dashes
+        const cached = readCache();
+        if (cached && typeof cached.count === "number") {
+          displayedCount = cached.count;
+          hasRenderedCount = true;
+          if (countEl) countEl.textContent = cached.count.toLocaleString();
+          if (cached.url) applyLinks(cached.tag, cached.assetName, cached.url);
         }
+
+        const refresh = async (force = false) => {
+          const now = Date.now();
+          if (inFlight || (!force && now - lastFetchAt < 15000)) return;
+          inFlight = true;
+          lastFetchAt = now;
+          try {
+            const res = await fetch(
+              "https://api.github.com/repos/prembevinakatti/notch-website/releases?per_page=100",
+              { cache: "no-store", headers: { Accept: "application/vnd.github+json" } }
+            );
+            if (!res.ok) {
+              if (!hasRenderedCount && countEl) countEl.textContent = "—";
+              return;
+            }
+            const releases = await res.json();
+            if (!Array.isArray(releases)) return;
+            let totalExe = 0;
+            let nanoRel = null;
+            let nanoAsset = null;
+            for (const rel of releases) {
+              const assets = Array.isArray(rel.assets) ? rel.assets : [];
+              for (const a of assets) {
+                const nm = String(a.name || "");
+                if (nm.toLowerCase().endsWith(".exe")) {
+                  totalExe += Number(a.download_count) || 0;
+                  if (!nanoAsset && nm.toLowerCase().startsWith("nanonotch")) {
+                    nanoRel = rel;
+                    nanoAsset = a;
+                  }
+                }
+              }
+            }
+            const tag = nanoRel?.tag_name || "";
+            const assetName = nanoAsset?.name || "";
+            const url = nanoAsset?.browser_download_url || "";
+            animateCount(totalExe);
+            applyLinks(tag, assetName, url);
+            writeCache({ count: totalExe, tag, assetName, url, ts: now });
+          } catch {
+            if (!hasRenderedCount && countEl) countEl.textContent = "—";
+          } finally {
+            inFlight = false;
+          }
+        };
+
+        refresh(true);
+        document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(false); });
+        setInterval(() => { if (!document.hidden) refresh(true); }, 65000);
+        document.querySelectorAll(".js-dl-btn").forEach((el) => {
+          el.addEventListener("click", () => { setTimeout(() => refresh(true), 4500); });
+        });
       })();
     });
   </script>
