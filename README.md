@@ -8,11 +8,11 @@ AuraNotch turns the top-center of Windows 10 & 11 into a calm, living Dynamic No
 - **Downloads:** https://github.com/prembevinakatti/notch-website/releases/latest
 - **Issues & Feedback:** https://github.com/prembevinakatti/notch-website/issues
 
-## Current Release — `v1.0.1` (Free Core)
+## Current Release — `v1.0.0` (Free Core)
 
 100% free core release with 12 built-in tools:
 
-- **Overview**, **Control Center** (Wi-Fi, Bluetooth, brightness, volume, per-app audio mixer), **Now Playing** (SMTC playback controls)
+- **Overview**, **Control Center** (Wi-Fi, Bluetooth, brightness, volume, per-app audio mixer), **Now Playing** (SMTC playback controls + synced live lyrics)
 - **Companions** (Cat, Dog, Fox + 7 hero presets in Smooth vector & 16×16 Pixel styles, 3 animated eye styles)
 - **Timer**, **Todos**, **Notes**, **Clipboard History** (auto-blurs in Presentation Mode), **Drag-and-Drop Shelf**
 - **Notifications**, **System Telemetry** (CPU/RAM/GPU/Ping & Gaming FPS mode), **Weather**
@@ -20,7 +20,7 @@ AuraNotch turns the top-center of Windows 10 & 11 into a calm, living Dynamic No
 
 ## Roadmap
 
-- **`v1.1.0`** — Calendar, Water & Break reminders, Converter, Window Switcher (`Alt+Tab`/`Alt+Q`), Mac Dock (5 free pinned apps) + first Pro unlocks (Dock Pro, Live Lyrics, Pixel Editor, extra pets/eyes, World Clock, Countdown, Translator, OCR).
+- **`v1.1.0`** — Calendar, Water & Break reminders, Converter, Window Switcher (`Alt+Tab`/`Alt+Q`), Mac Dock (5 free pinned apps) + first Pro unlocks (Dock Pro, Pixel Editor, extra pets/eyes, World Clock, Countdown, Translator, OCR).
 - **`v1.2.0`** — Pro Flagships: Live Meeting & Interview Copilot, Under-Webcam Teleprompter, Ask AI, Encrypted Vault, Desktop Widgets, RGB Lighting, Network Monitor, GitHub, Trading 212, AI Usage, Discord HUD.
 
 ## Install

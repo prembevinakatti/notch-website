@@ -1,11 +1,11 @@
 [
   {
-    "version": "1.0.1",
+    "version": "1.0.0",
     "date": "2026-12-23",
     "items": [
       {
-        "de": "AuraNotch v1.0.1 — fokussiertes, 100 % kostenloses Core-Release",
-        "en": "AuraNotch v1.0.1 — focused, 100% free Core release",
+        "de": "AuraNotch v1.0.0 — fokussiertes, 100 % kostenloses Core-Release",
+        "en": "AuraNotch v1.0.0 — focused, 100% free Core release",
         "highlight": true
       },
       {
@@ -13,27 +13,16 @@
         "en": "12 polished core tools: Overview, Control Center, Companions, Now Playing, Timer, Todos, Notes, Clipboard, Shelf, Notifications, System & Weather"
       },
       {
-        "de": "Überarbeitete Smooth-Vektor- & 16×16-Pixel-Begleiter (Katze, Hund, Fuchs + 7 Helden-Presets) und 3 Augen-Stile",
-        "en": "Upgraded Smooth vector & 16×16 pixel companions (Cat, Dog, Fox + 7 hero presets) and 3 animated eye styles"
+        "de": "Synchronisierte Live-Songtexte (LRCLIB) im Now-Playing-Panel, in der Übersicht und in der geschlossenen Notch",
+        "en": "Synced live song lyrics (LRCLIB) in the Now Playing panel, Overview card, and closed notch bar"
+      },
+      {
+        "de": "Smooth-Vektor- & 16×16-Pixel-Begleiter (Katze, Hund, Fuchs + 7 Helden-Presets) und 3 Augen-Stile",
+        "en": "Smooth vector & 16×16 pixel companions (Cat, Dog, Fox + 7 hero presets) and 3 animated eye styles"
       },
       {
         "de": "Fokus-Linie, Aufnahme-Punkte, Präsentationsmodus, Multi-Monitor, Vollbild-Ausblendung, Hell/Dunkel/System & Deutsch/Englisch",
         "en": "Focus Line mode, Privacy Dots, Presentation Mode, multi-monitor support, fullscreen auto-hide, Dark/Light/System themes & English/German"
-      },
-      {
-        "de": "Weniger RAM durch deaktivierte Zusatzfenster & Hotkeys für künftige Updates (v1.1 & v1.2 folgen schrittweise)",
-        "en": "Lower memory usage with upcoming overlays & hotkeys cleanly disabled until their release (v1.1 & v1.2 arriving next)"
-      }
-    ]
-  },
-  {
-    "version": "1.0.0",
-    "date": "2026-12-06",
-    "items": [
-      {
-        "de": "Erstes internes Build von AuraNotch",
-        "en": "Initial internal AuraNotch build",
-        "highlight": true
       }
     ]
   }

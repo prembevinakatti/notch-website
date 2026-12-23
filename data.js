@@ -5,7 +5,7 @@
 window.AURA_DATA = {
   site: {
     name: "AuraNotch",
-    version: "1.0.1",
+    version: "1.0.0",
     tagline: "Your screen's top edge, alive.",
     platformNote: "Windows 10 / 11 only",
     shortcutHint: "Ctrl + Alt + Space",
