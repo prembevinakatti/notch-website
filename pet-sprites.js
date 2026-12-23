@@ -1,5 +1,5 @@
 /**
- * AuraNotch Companion Sprite Library — Smooth 64x64 Vector + Crisp 16x16 Pixel Art.
+ * NanoNotch Companion Sprite Library — Smooth 64x64 Vector + Crisp 16x16 Pixel Art.
  * Mirrors src/features/pet/PetSprite.tsx & src/features/pet/presets.ts (Classic Pets + 7 Marvel Tribute Characters).
  * Zero emoji, zero external assets, pure dynamic SVG with customizable coat/suit, belly/armor, eye, and accent colors.
  */
@@ -7,7 +7,7 @@
   let uidCounter = 0;
 
   const ROSTER = [
-    // Classic AuraNotch pets
+    // Classic NanoNotch pets
     { id: "cat", name: "Mochi", group: "classic", label: "Cat", coat: "#ff9f43", belly: "#fff0d6", eyes: "#1c1c21", accent: "#ff6b81", tag: "CLASSIC · FREE", note: "Blinks, tilts head, and tracks your cursor." },
     { id: "dog", name: "Pochi", group: "classic", label: "Dog", coat: "#f6b93b", belly: "#fff4e0", eyes: "#1c1c21", accent: "#ff6b6b", tag: "CLASSIC · FREE", note: "Floppy ears and loyal idle clock stance." },
     { id: "fox", name: "Kitsune", group: "classic", label: "Fox", coat: "#ff793f", belly: "#f8fafc", eyes: "#1c1c21", accent: "#ff9ff3", tag: "CLASSIC · FREE", note: "Sharp pointed ears with bright curiosity." },

@@ -1,5 +1,5 @@
 /**
- * AuraNotch Live Interactive OS Simulator (all 28 real tools + Settings).
+ * NanoNotch Live Interactive OS Simulator (all 28 real tools + Settings).
  * Zero frameworks, zero emojis — crisp inline SVG icons and live state synced
  * with the persistent top notch bar (privacy dots, clock, RGB glow).
  */
@@ -74,7 +74,7 @@
       { id: 2, text: "Record 60s demo reel", done: false },
       { id: 3, text: "Confirm Pro pricing", done: false },
     ],
-    note: "Press Ctrl+Alt+Space anywhere to toggle AuraNotch.\nDrag any file straight onto the closed bar to stash it.",
+    note: "Press Ctrl+Alt+Space anywhere to toggle NanoNotch.\nDrag any file straight onto the closed bar to stash it.",
     // Media
     playing: true,
     trackIdx: 0,
@@ -100,7 +100,7 @@
       { tag: "URL", val: "https://github.com/prembevinakatti/notch", secret: false },
       { tag: "IMG", val: "spidey-notch-hero.png · 840 KB", secret: false },
     ],
-    shelf: ["AuraNotch-PressKit.zip"],
+    shelf: ["NanoNotch-PressKit.zip"],
     // Ask AI
     askOut: "Pick a quick action or type a prompt below to preview streaming responses.",
     // Converter
@@ -132,7 +132,7 @@
     vaultUnlocked: false,
     // Notifications
     notifs: [
-      { title: "AuraNotch Build", body: "Windows NSIS bundle compiled cleanly.", time: "2m" },
+      { title: "NanoNotch Build", body: "Windows NSIS bundle compiled cleanly.", time: "2m" },
       { title: "GitHub", body: "New star on prembevinakatti/notch.", time: "9m" },
       { title: "Focus Guard", body: "Time for a 2-minute stretch break.", time: "21m" },
     ],
@@ -470,7 +470,7 @@
     } else if (id === "settings") {
       html = `
         <div class="n-card" style="margin-bottom:8px">
-          <div class="n-card__k" style="margin-bottom:6px">AURANOTCH RGB EDGE LIGHTING (PRO)</div>
+          <div class="n-card__k" style="margin-bottom:6px">NANONOTCH RGB EDGE LIGHTING (PRO)</div>
           <div class="n-row" style="justify-content:flex-start;gap:5px">${DATA.rgbModes.map((m) => `<button type="button" class="n-btn ${state.rgb.mode === m.id ? "is-on" : ""}" data-act="rgb-mode" data-val="${m.id}">${m.label}</button>`).join("")}</div>
           <div class="n-row" style="justify-content:flex-start;gap:5px;margin-top:8px">${["corners", "border", "bottom"].map((pl) => `<button type="button" class="n-btn ${state.rgb.place === pl ? "n-btn--blue is-on" : ""}" data-act="rgb-place" data-val="${pl}">${pl.toUpperCase()}</button>`).join("")}</div>
         </div>
@@ -573,7 +573,7 @@
         else if (act === "vault-toggle") state.vaultUnlocked = !state.vaultUnlocked;
         else if (act === "rgb-mode") { state.rgb.mode = val; applyRgb(); }
         else if (act === "rgb-place") { state.rgb.place = val; applyRgb(); }
-        else if (act === "ask-quick") state.askOut = `[${val}] AuraNotch runs natively in Rust with 28 built-in tools, private RAM-only meeting audio, a 7-style dock, and an AES-GCM vault.`;
+        else if (act === "ask-quick") state.askOut = `[${val}] NanoNotch runs natively in Rust with 28 built-in tools, private RAM-only meeting audio, a 7-style dock, and an AES-GCM vault.`;
         else if (act === "trans-lang") state.transLang = val;
         renderTab();
       });

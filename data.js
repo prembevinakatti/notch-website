@@ -1,10 +1,10 @@
 /**
- * AuraNotch — Single source of truth for copy, links, presets, and all 28 real notch tabs.
+ * NanoNotch — Single source of truth for copy, links, presets, and all 28 real notch tabs.
  * Edit text, URLs, and pricing here without touching layout or animation code.
  */
 window.AURA_DATA = {
   site: {
-    name: "AuraNotch",
+    name: "NanoNotch",
     version: "1.0.0",
     tagline: "Your screen's top edge, alive.",
     platformNote: "Windows 10 / 11 only",
@@ -18,7 +18,7 @@ window.AURA_DATA = {
     },
   },
 
-  // Exact registry from AuraNotch src/notch/tabs.ts (+ Settings)
+  // Exact registry from NanoNotch src/notch/tabs.ts (+ Settings)
   tabs: [
     { id: "overview", label: "Overview", w: 620, h: 350 },
     { id: "controls", label: "Control Center", w: 600, h: 356 },
@@ -134,7 +134,7 @@ window.AURA_DATA = {
   ],
 
   teleprompterScript:
-    "Welcome to today's walkthrough. Instead of glancing at notes on a second display, AuraNotch holds your talking points directly beneath your webcam. Dial reading pace between 15 and 220 words per minute, mirror horizontally for beam-splitter glass, or enable Voice Sync so lines advance softly while you speak and pause when you stop. Reminders stay completely silenced while rolling.",
+    "Welcome to today's walkthrough. Instead of glancing at notes on a second display, NanoNotch holds your talking points directly beneath your webcam. Dial reading pace between 15 and 220 words per minute, mirror horizontally for beam-splitter glass, or enable Voice Sync so lines advance softly while you speak and pause when you stop. Reminders stay completely silenced while rolling.",
 
   petDefaults: {
     cat: { name: "Mochi", coat: "#e5192f", belly: "#f1ede4", eyes: "#07090f", accent: "#1649c4" },
@@ -255,7 +255,7 @@ window.AURA_DATA = {
         { name: "English + German UI Localization", tier: "FREE" },
         { name: "Cat / Dog / Fox Pets & Cursor-Tracking Eyes", tier: "FREE" },
         { name: "Extra Pet Species & Built-in Pixel Editor", tier: "PRO" },
-        { name: "AuraNotch RGB Edge Lighting (5 Modes + Audio)", tier: "PRO" },
+        { name: "NanoNotch RGB Edge Lighting (5 Modes + Audio)", tier: "PRO" },
       ],
     },
     {
@@ -340,10 +340,10 @@ window.AURA_DATA = {
       period: "one-time · confirm price before launch",
       summary:
         "Unlocks deep visual customization, RGB Edge Lighting, all 7 dock styles, custom HTML widgets, and the encrypted Vault.",
-      cta: "GET AURANOTCH PRO",
+      cta: "GET NANONOTCH PRO",
       bullets: [
         "Everything inside Free",
-        "AuraNotch RGB Lighting (5 modes + music-reactive)",
+        "NanoNotch RGB Lighting (5 modes + music-reactive)",
         "Extra Pet Species & built-in Pixel Editor",
         "Unlimited Dock Apps, 7 Styles & Taskbar Auto-Hide",
         "Custom KPI / Web / HTML Desktop Widgets",

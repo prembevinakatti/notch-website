@@ -1,5 +1,5 @@
 /**
- * AuraNotch — Minimal Obsidian Interactions & Smooth GSAP ScrollTrigger Choreography.
+ * NanoNotch — Minimal Obsidian Interactions & Smooth GSAP ScrollTrigger Choreography.
  * Calm, refined pacing inspired by native desktop utilities (zero loud poster gimmicks).
  */
 (function () {
@@ -173,7 +173,7 @@
     const st = DATA.aliveStates[idx] || DATA.aliveStates[0];
     morphScreen?.setAttribute("data-state", st.id);
     if (morphSpec) morphSpec.textContent = st.spec;
-    if (morphLabel) morphLabel.textContent = st.id === "hover" ? "Overview · 28 tools" : "AuraNotch";
+    if (morphLabel) morphLabel.textContent = st.id === "hover" ? "Overview · 28 tools" : "NanoNotch";
     if (morphBar) morphBar.style.width = `${((idx + 1) / DATA.aliveStates.length) * 100}%`;
     morphList?.querySelectorAll(".morph-item").forEach((b, i) => b.classList.toggle("is-active", i === idx));
   }
@@ -463,7 +463,7 @@
     e.currentTarget.classList.toggle("is-active", sysGaming);
     e.currentTarget.textContent = sysGaming ? "Gaming 144 FPS" : "Gaming Off";
   });
-  document.getElementById("sys-notif-btn")?.addEventListener("click", () => window.auraToast?.("AuraNotch", "Notification mirrored cleanly."));
+  document.getElementById("sys-notif-btn")?.addEventListener("click", () => window.auraToast?.("NanoNotch", "Notification mirrored cleanly."));
   document.querySelectorAll("[data-sys-priv]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const k = btn.dataset.sysPriv;
@@ -498,7 +498,7 @@
   if (pricingGrid) {
     pricingGrid.innerHTML = [DATA.pricing.free, DATA.pricing.pro].map((tier, idx) => {
       const isPro = idx === 1;
-      return `<article class="price-card ${isPro ? "price-card--pro" : ""}"><div><span class="price-name">${tier.name}</span><div class="price-amount"><strong>${tier.price}</strong><span>${tier.period}</span></div><p>${tier.summary}</p><ul>${tier.bullets.map((b) => `<li>${b}</li>`).join("")}</ul></div><a class="btn ${isPro ? "btn--primary" : "btn--ghost"}" href="${DATA.site.links.download}" target="_blank" rel="noreferrer">${isPro ? "Get AuraNotch Pro" : "Download Free"}</a></article>`;
+      return `<article class="price-card ${isPro ? "price-card--pro" : ""}"><div><span class="price-name">${tier.name}</span><div class="price-amount"><strong>${tier.price}</strong><span>${tier.period}</span></div><p>${tier.summary}</p><ul>${tier.bullets.map((b) => `<li>${b}</li>`).join("")}</ul></div><a class="btn ${isPro ? "btn--primary" : "btn--ghost"}" href="${DATA.site.links.download}" target="_blank" rel="noreferrer">${isPro ? "Get NanoNotch Pro" : "Download Free"}</a></article>`;
     }).join("");
   }
 

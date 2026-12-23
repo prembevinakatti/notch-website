@@ -15,8 +15,8 @@ NanoNotch turns the top-center of Windows 10 & 11 into a calm, living Dynamic No
 
 100% free core release with 14 built-in tools:
 
-- **Overview**, **Control Center** (Wi-Fi, Bluetooth, brightness, volume, per-app audio mixer), **Now Playing** (SMTC playback controls + synced live karaoke lyrics via LRCLIB)
-- **Companions** (Cat, Dog, Fox + 7 hero presets in Smooth vector & 16×16 Pixel styles, 3 animated eye styles)
+- **Overview**, **Control Center** (Wi-Fi, Bluetooth with one-click device connect/disconnect, brightness, volume, per-app audio mixer), **Now Playing** (SMTC playback controls + synced live karaoke lyrics via LRCLIB)
+- **Companions** (Cat, Dog, Fox + 7 hero presets in Smooth vector & 16×16 Pixel styles, 3 animated eye styles, ambient random greetings)
 - **Timer**, **Todos**, **Notes**, **Clipboard History** (auto-blurs in Presentation Mode), **Drag-and-Drop Shelf**
 - **Notifications**, **System Telemetry** (CPU/RAM/GPU/Ping & Gaming FPS mode), **Weather**
 - **Drink Water Reminder** (daily goal, gentle interval chimes, snooze & notch banner), **Calendar** (local events & reminders)
