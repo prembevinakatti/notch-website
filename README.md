@@ -1,1 +1,31 @@
-Notch
+# AuraNotch
+
+**Your screen's top edge, alive.**
+
+AuraNotch turns the top-center of Windows 10 & 11 into a calm, living Dynamic Notch with productivity tools, companions, media controls, and privacy indicators.
+
+- **Website:** https://prembevinakatti.github.io/notch-website/
+- **Downloads:** https://github.com/prembevinakatti/notch-website/releases/latest
+- **Issues & Feedback:** https://github.com/prembevinakatti/notch-website/issues
+
+## Current Release — `v1.0.1` (Free Core)
+
+100% free core release with 12 built-in tools:
+
+- **Overview**, **Control Center** (Wi-Fi, Bluetooth, brightness, volume, per-app audio mixer), **Now Playing** (SMTC playback controls)
+- **Companions** (Cat, Dog, Fox + 7 hero presets in Smooth vector & 16×16 Pixel styles, 3 animated eye styles)
+- **Timer**, **Todos**, **Notes**, **Clipboard History** (auto-blurs in Presentation Mode), **Drag-and-Drop Shelf**
+- **Notifications**, **System Telemetry** (CPU/RAM/GPU/Ping & Gaming FPS mode), **Weather**
+- Multi-monitor support, Focus Line Mode (3 quick clicks to unlock), Privacy Dots, Dark/Light/System themes, English & German, and signed in-app auto-updates.
+
+## Roadmap
+
+- **`v1.1.0`** — Calendar, Water & Break reminders, Converter, Window Switcher (`Alt+Tab`/`Alt+Q`), Mac Dock (5 free pinned apps) + first Pro unlocks (Dock Pro, Live Lyrics, Pixel Editor, extra pets/eyes, World Clock, Countdown, Translator, OCR).
+- **`v1.2.0`** — Pro Flagships: Live Meeting & Interview Copilot, Under-Webcam Teleprompter, Ask AI, Encrypted Vault, Desktop Widgets, RGB Lighting, Network Monitor, GitHub, Trading 212, AI Usage, Discord HUD.
+
+## Install
+
+1. Download the latest `AuraNotch_x64-setup.exe` from [Releases](https://github.com/prembevinakatti/notch-website/releases/latest).
+2. Run the installer on Windows 10 or 11 (no admin rights required).
+3. If Windows SmartScreen appears, click **More info → Run anyway**.
+4. Press `Ctrl + Alt + Space` anytime to toggle the notch.

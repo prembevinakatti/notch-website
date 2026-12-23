@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraNotch — Your screen's top edge, alive.</title>
+  <meta
+    name="description"
+    content="AuraNotch turns the top-center of Windows 10 & 11 into a calm, living Dynamic Notch with 28 built-in tools, private AI meeting copilot, teleprompter, Mac-style dock, 3D Alt+Tab switcher, desktop widgets, and encrypted vault."
+  />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Crect x='12' y='20' width='40' height='24' rx='12' fill='%23f5f5f7'/%3E%3Ccircle cx='26' cy='32' r='3.5' fill='%23e11d2e'/%3E%3Ccircle cx='38' cy='32' r='3.5' fill='%232563eb'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Thin top scroll progress hairline -->
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-rail__bar" id="scroll-rail-fill"></div>
+  </div>
+
+  <!-- Minimal floating glass navigation pill -->
+  <header class="nav-wrap">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a href="#hero" class="nav-brand">
+        <span class="nav-dot" aria-hidden="true"></span>
+        <span>AuraNotch</span>
+      </a>
+      <div class="nav-links">
+        <a href="#notch-lab">Features</a>
+        <a href="#companion">Companions</a>
+        <a href="#copilot-studio">Copilot</a>
+        <a href="#dock-section">Dock</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="nav-right">
+        <span class="nav-leds" aria-label="Privacy status">
+          <i class="led led--mic" id="top-led-mic" title="Mic"></i>
+          <i class="led led--cam" id="top-led-cam" title="Camera"></i>
+          <i class="led led--rec" id="top-led-rec" title="Recording"></i>
+        </span>
+        <a class="nav-cta" href="https://github.com/prembevinakatti/notch-website/releases/latest" target="_blank" rel="noreferrer" data-link="download">Download</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         01 / HERO — Calm, spacious, minimal centered layout
+         ============================================================ -->
+    <section class="hero" id="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="badge hero-in">
+          <span class="badge__dot"></span>
+          <span>v1.0.1 Free Core · Windows 10 &amp; 11</span>
+        </div>
+
+        <h1 class="hero__title hero-in">
+          Your screen&apos;s<br />top edge, alive.
+        </h1>
+
+        <p class="hero__sub hero-in">
+          Start free today with 12 polished core tools, animated companions, media controls, and privacy dots — then watch v1.1 and v1.2 drop automatically right inside the notch.
+        </p>
+
+        <div class="hero__actions hero-in">
+          <a
+            class="btn btn--primary"
+            href="https://github.com/prembevinakatti/notch-website/releases/latest"
+            target="_blank"
+            rel="noreferrer"
+            data-link="download"
+          >
+            Download for Windows
+          </a>
+          <a class="btn btn--ghost" href="#notch-lab">
+            Try live preview →
+          </a>
+        </div>
+
+        <p class="hero__hint hero-in">
+          Free core forever · Toggle anywhere with <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd>
+        </p>
+
+        <!-- Airy floating desktop showcase holding the calm interactive AuraNotch -->
+        <div class="hero-frame hero-in" id="hero-frame">
+          <div class="hero-frame__wallpaper" aria-hidden="true"></div>
+
+          <!-- Top quiet notch preview pill -->
+          <a href="#notch-lab" class="hero-notch" id="hero-notch" aria-label="Jump to interactive notch preview">
+            <span class="hero-notch__eyes" aria-hidden="true">
+              <i id="nav-eye-l"></i>
+              <i id="nav-eye-r"></i>
+            </span>
+            <span class="hero-notch__title">Now Playing · Midnight City</span>
+            <span class="hero-notch__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="hero-notch__time mono-num" id="site-clock">09:41</span>
+          </a>
+
+          <!-- Quiet atmospheric desktop glass cards -->
+          <div class="hero-frame__hint">
+            <span>Hover or scroll to explore all 28 tools inside the notch</span>
+          </div>
+
+          <!-- Calm subtle bottom taskbar -->
+          <div class="hero-frame__bar" aria-hidden="true">
+            <span class="bar-pill"></span>
+            <span class="bar-pill bar-pill--accent"></span>
+            <span class="bar-pill"></span>
+            <span class="bar-pill"></span>
+            <span class="bar-pill"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         02 / INTERACTIVE LIVE NOTCH (All 28 real tools + Settings)
+         ============================================================ -->
+    <section class="section" id="notch-lab">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Live Preview <span class="tag tag--green">Free · v1.0.1</span></span>
+          <h2 class="sec-title">Every tool, one quiet bezel.</h2>
+          <p class="sec-sub">
+            Click any icon along the bottom rail to resize the notch and interact with all 28 built-in tools plus Settings — just like on Windows.
+          </p>
+        </div>
+
+        <div class="toolbar reveal">
+          <div class="seg" role="group" aria-label="Notch behavior">
+            <button type="button" class="seg__btn is-active" data-bezel="open">Open</button>
+            <button type="button" class="seg__btn" data-bezel="closed">Closed</button>
+            <button type="button" class="seg__btn" data-bezel="focus">Focus Line</button>
+            <button type="button" class="seg__btn" data-bezel="fullscreen">Fullscreen</button>
+          </div>
+          <div class="toolbar__right">
+            <div class="drop-chip" draggable="true" id="drag-file-chip">
+              Drop file → Shelf
+            </div>
+            <button type="button" class="btn-soft" id="btn-fire-notif">Send notification</button>
+          </div>
+        </div>
+
+        <div class="glass-stage reveal" id="desktop-stage">
+          <div class="sim-toast" id="sim-toast" role="status" aria-live="polite">
+            <strong id="sim-toast-title">Build ready</strong>
+            <span id="sim-toast-body">AuraNotch packaged cleanly.</span>
+          </div>
+
+          <div class="notch-anchor" id="notch-anchor">
+            <div
+              class="live-notch"
+              id="live-notch"
+              data-bezel="open"
+              data-rgb-mode="spider"
+              data-rgb-place="bottom"
+              style="--rgb-speed: 1; --rgb-bright: 0.9; --rgb-glow: 16px; --rgb-width: 1.5px;"
+            >
+              <button type="button" class="focus-line-bar" id="focus-line-bar">
+                <span id="focus-hint">Click 3× to exit Focus Line</span>
+              </button>
+
+              <div class="live-notch__idle" id="live-notch-idle">
+                <span class="idle-dot"></span>
+                <span class="idle-label">AuraNotch · Click to expand</span>
+                <span class="mono-num" id="idle-clock">09:41</span>
+              </div>
+
+              <div class="live-notch__open" id="live-notch-open">
+                <div class="notch-head">
+                  <div class="notch-head__left">
+                    <span class="notch-head__title" id="notch-tab-title">Overview</span>
+                    <span class="notch-head__size mono-num" id="notch-tab-size">620 × 350</span>
+                  </div>
+                  <div class="notch-head__right">
+                    <span class="notch-privacy-inline">
+                      <i class="led-dot" id="n-led-mic"></i>
+                      <i class="led-dot" id="n-led-cam"></i>
+                      <i class="led-dot" id="n-led-rec"></i>
+                    </span>
+                    <button type="button" class="notch-mini-btn is-on" id="notch-pin-btn">Pin</button>
+                    <button type="button" class="notch-mini-btn" id="notch-close-btn" aria-label="Collapse notch">−</button>
+                  </div>
+                </div>
+                <div class="notch-body" id="notch-body"></div>
+                <div class="notch-rail-wrap">
+                  <button type="button" class="rail-arrow" id="rail-prev" aria-label="Scroll left">‹</button>
+                  <div class="notch-rail" id="notch-rail" role="tablist" aria-label="AuraNotch tools"></div>
+                  <button type="button" class="rail-arrow" id="rail-next" aria-label="Scroll right">›</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fullscreen-banner" id="fullscreen-banner">
+            <span class="eyebrow">Fullscreen detected</span>
+            <h3>Steps out of the way automatically.</h3>
+            <p>Movies, decks, and games get the full screen back with zero clutter.</p>
+            <button type="button" class="btn btn--primary" id="btn-exit-fs">Exit preview</button>
+          </div>
+
+          <div class="stage-meta">
+            <span>Windows 11 · Primary display</span>
+            <span class="mono-num" id="stage-fps">144 FPS · 14 ms</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03 / COMPANIONS — Classic Pets + Marvel Pixel Presets
+         ============================================================ -->
+    <section class="section" id="companion">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Companions <span class="tag tag--green">Free · v1.0.1</span></span>
+          <h2 class="sec-title">A quiet buddy on the edge.</h2>
+          <p class="sec-sub">
+            Pick a classic Cat, Dog, or Fox — or switch to sculpted hero presets in Smooth vector or crisp 16×16 Pixel style. Pixel Editor &amp; extra pets arrive in v1.1.
+          </p>
+        </div>
+
+        <div class="split-card reveal">
+          <div class="pet-stage" id="pet-stage" role="button" tabindex="0" aria-label="Interactive companion stage">
+            <div class="pet-mini-notch" aria-hidden="true">
+              <span id="pet-mini-preview"></span>
+              <span class="mono-num">09:41</span>
+            </div>
+            <div class="pet-sprite-wrap" id="pet-stage-sprite"></div>
+            <div class="pet-caption">
+              <strong id="pet-stage-name">Web Hero</strong>
+              <span id="pet-stage-note">Curved radial webbing, bold white lenses &amp; chest crest.</span>
+            </div>
+            <span class="pet-hearts mono-num" id="pet-stage-hearts">♥ 16</span>
+            <div class="pet-burst-layer" id="pet-burst-layer" aria-hidden="true"></div>
+          </div>
+
+          <div class="pet-panel">
+            <div class="panel-group">
+              <div class="panel-label">
+                <span>Render style</span>
+                <div class="seg" id="arena-style-seg" role="group" aria-label="Pet render style">
+                  <button type="button" class="seg__btn is-active" data-style="smooth">Smooth</button>
+                  <button type="button" class="seg__btn" data-style="pixel">Pixel 16×16</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-group">
+              <div class="panel-label">
+                <span>Hero presets</span>
+                <span class="tag tag--green">Free · v1.0.1</span>
+              </div>
+              <div class="roster-grid" id="marvel-roster"></div>
+            </div>
+
+            <div class="panel-group">
+              <span class="panel-label">Classic pets (Free)</span>
+              <div class="roster-grid" id="classic-roster"></div>
+            </div>
+
+            <div class="swatch-grid">
+              <div class="panel-group">
+                <span class="panel-label">Suit / coat</span>
+                <div class="swatches" id="arena-coat-swatches"></div>
+              </div>
+              <div class="panel-group">
+                <span class="panel-label">Eyes</span>
+                <div class="swatches" id="arena-eye-swatches"></div>
+              </div>
+            </div>
+
+            <div class="panel-group">
+              <span class="panel-label">Accessories</span>
+              <div class="chip-row" id="arena-accessories"></div>
+            </div>
+
+            <p class="fine-note">Custom characters &amp; Pixel Editor arrive in v1.1 (Pro).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04 / DYNAMIC MORPH (Smooth Scroll-Scrubbed Pin)
+         ============================================================ -->
+    <section class="section" id="morph">
+      <div class="container">
+        <div class="morph-grid" id="morph-stage">
+          <div class="morph-left">
+            <span class="eyebrow">Fluid Behavior <span class="tag tag--green">Free · v1.0.1</span></span>
+            <h2 class="sec-title sec-title--left">Invisible until you need it.</h2>
+            <p class="sec-sub sec-sub--left">
+              Scroll through every state of the notch — from idle edge resting to multi-monitor dragging and click-through Focus Line mode.
+            </p>
+            <div class="morph-list" id="morph-list"></div>
+          </div>
+
+          <div class="morph-right">
+            <div class="morph-screen" id="morph-screen" data-state="closed">
+              <div class="morph-notch" id="morph-notch">
+                <span class="morph-notch__dot"></span>
+                <span id="morph-notch-label">AuraNotch</span>
+              </div>
+              <div class="morph-spec mono-num" id="morph-spec">188 × 30 px · Always on top</div>
+              <div class="morph-fs" id="morph-fs-label">Auto-hidden in fullscreen</div>
+            </div>
+            <div class="morph-track"><span id="morph-progress-bar"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         05 / AMBIENT RGB LIGHTING (Pro)
+         ============================================================ -->
+    <section class="section" id="rgb-studio">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Ambient Lighting <span class="tag tag--accent">Coming in v1.2 · Pro</span></span>
+          <h2 class="sec-title">Subtle glow along the edge.</h2>
+          <p class="sec-sub">
+            Switch between Spider Crimson/Blue, Rainbow, Wave, Pulse, Static, or Music-Reactive glow. Changes sync straight to the live notch above.
+          </p>
+        </div>
+
+        <div class="card rgb-card reveal">
+          <div class="rgb-stage-box">
+            <div class="rgb-notch" id="rgb-notch" data-rgb-mode="spider" data-rgb-place="bottom">
+              <span class="mono-num" id="rgb-mode-label">Crimson / Blue · Bottom</span>
+              <div class="rgb-eq" id="rgb-eq" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="rgb-controls">
+            <div class="chip-row" id="rgb-mode-row"></div>
+            <div class="chip-row" id="rgb-place-row"></div>
+            <div class="slider-grid">
+              <label><span>Speed <b id="rgb-val-speed">1.0×</b></span><input type="range" id="rgb-s-speed" min="0.4" max="2.6" step="0.1" value="1" /></label>
+              <label><span>Glow <b id="rgb-val-glow">20px</b></span><input type="range" id="rgb-s-glow" min="4" max="48" step="1" value="20" /></label>
+              <label><span>Border <b id="rgb-val-width">2px</b></span><input type="range" id="rgb-s-width" min="1" max="5" step="0.5" value="2" /></label>
+              <label><span>Brightness <b id="rgb-val-bright">92%</b></span><input type="range" id="rgb-s-bright" min="0.3" max="1" step="0.05" value="0.92" /></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         06 / SILENT COPILOT & TELEPROMPTER
+         ============================================================ -->
+    <section class="section" id="copilot-studio">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">AI &amp; Camera Tools <span class="tag tag--accent">Coming in v1.2 · Pro</span></span>
+          <h2 class="sec-title">Prepared, private, right below the lens.</h2>
+          <p class="sec-sub">
+            Captures meeting audio strictly in a 15-second RAM ring buffer with zero disk writes — or run 100% offline with Ollama and whisper.cpp.
+          </p>
+        </div>
+
+        <div class="two-col reveal">
+          <div class="card cop-ram">
+            <div class="card-top">
+              <span class="panel-label">15 s RAM ring buffer</span>
+              <span class="tag tag--green">No disk writes</span>
+            </div>
+            <div class="ram-wrap">
+              <svg viewBox="0 0 160 160" width="144" height="144" aria-hidden="true">
+                <circle cx="80" cy="80" r="64" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6" />
+                <circle id="ram-ring-arc" cx="80" cy="80" r="64" fill="none" stroke="#e11d2e" stroke-width="6" stroke-dasharray="116 286" stroke-linecap="round" />
+              </svg>
+              <div class="ram-center">
+                <strong class="mono-num">15.0s</strong>
+                <span>RAM only</span>
+              </div>
+            </div>
+            <div class="cop-wave" id="cop-wave" aria-hidden="true"></div>
+            <div class="mini-specs">
+              <div><span>Capture</span><strong>WASAPI Loopback</strong></div>
+              <div><span>Drivers</span><strong>None required</strong></div>
+              <div><span>Detection</span><strong>Sub-second VAD</strong></div>
+              <div><span>Window flag</span><strong>WDA_EXCLUDE…</strong></div>
+            </div>
+          </div>
+
+          <div class="card cop-hud-card">
+            <div class="card-top">
+              <span class="panel-label">Under-camera HUD · 624 × 440 px</span>
+              <div class="seg seg--sm" id="cop-mode-row"></div>
+            </div>
+            <div class="hud-window">
+              <div class="hud-meta">
+                <span id="cop-hud-meta">STAR format · ~340ms TTFT</span>
+                <span class="hud-live">● Streaming</span>
+              </div>
+              <pre class="hud-pre" id="cop-hud-text"></pre>
+              <p class="hud-caption" id="cop-hud-question">“Tell me about a time you reduced latency in a production service.”</p>
+            </div>
+            <div class="hotkey-row">
+              <button type="button" class="kbd-btn" id="kc-audio"><kbd>Ctrl+Alt+A</kbd><span>Answer audio</span></button>
+              <button type="button" class="kbd-btn" id="kc-ocr"><kbd>Ctrl+Alt+S</kbd><span>Offline OCR</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="providers reveal" id="provider-strip"></div>
+
+        <!-- Clean Under-Webcam Teleprompter -->
+        <div class="card prompter-card reveal">
+          <div class="card-top">
+            <div>
+              <span class="panel-label">Under-webcam teleprompter</span>
+              <h3 class="card-h3">Keep natural eye contact while speaking.</h3>
+            </div>
+            <div class="seg seg--sm">
+              <button type="button" class="seg__btn is-active" id="pr-toggle">Pause</button>
+              <button type="button" class="seg__btn" id="pr-mirror">Mirror</button>
+              <button type="button" class="seg__btn" id="pr-reset">Reset</button>
+            </div>
+          </div>
+          <div class="prompter-well">
+            <div class="prompter-meta mono-num">
+              <span>Voice Sync ready · Reminders silenced</span>
+              <span id="pr-wpm-label">115 WPM</span>
+            </div>
+            <p class="prompter-text" id="pr-text"></p>
+            <input type="range" class="hair-range" id="pr-wpm" min="15" max="220" step="5" value="115" aria-label="Teleprompter speed in WPM" />
+          </div>
+          <p class="fine-note center">Use responsibly and follow your interviewer&apos;s / employer&apos;s rules.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         07 / MAC DOCK (7 STYLES) & 3D ALT+TAB SWITCHER (10 MODES)
+         ============================================================ -->
+    <section class="section" id="dock-section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Dock &amp; Switcher <span class="tag tag--blue">Coming in v1.1</span></span>
+          <h2 class="sec-title">Smooth switching for every window.</h2>
+          <p class="sec-sub">
+            Hover across the floating dock for spring magnification, switch between 7 distinct styles, and preview all 10 animated Alt+Tab / Alt+Q switchers.
+          </p>
+        </div>
+
+        <div class="chip-row center reveal" id="dock-style-row"></div>
+        <div class="glass-stage dock-box reveal" id="dock-stage">
+          <div class="dock-preview-pop" id="dock-preview-pop" aria-hidden="true">
+            <strong id="dock-preview-title">Browser</strong>
+            <span>Live hover preview · 2 windows</span>
+          </div>
+          <div class="dock-bar" id="dock-bar" data-style="pill"></div>
+        </div>
+
+        <div class="switcher-wrap reveal" id="switcher-pin">
+          <div class="switcher-head">
+            <div>
+              <span class="panel-label">Alt+Tab / Alt+Q · 10 animations</span>
+              <h3 class="card-h3">Pre-warmed thumbnails. Instant response.</h3>
+            </div>
+            <div class="seg seg--sm">
+              <button type="button" class="seg__btn" id="sw-prev">← Prev</button>
+              <button type="button" class="seg__btn" id="sw-next">Next →</button>
+            </div>
+          </div>
+          <div class="chip-row" id="switcher-mode-row"></div>
+          <div class="switcher-stage" id="switcher-stage">
+            <div class="switcher-deck" id="switcher-deck"></div>
+            <span class="switcher-caption mono-num" id="switcher-caption">Coverflow · Window 3 of 5</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         08 / WIDGETS & BUILT-IN UTILITIES BENTO
+         ============================================================ -->
+    <section class="section" id="widgets-section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Widgets &amp; Tools <span class="tag tag--accent">Roadmap · v1.1–v1.2</span></span>
+          <h2 class="sec-title">Snap it to your desk.</h2>
+          <p class="sec-sub">
+            Eight built-in desktop widgets with drag, grid snapping, and locking — paired with quiet utilities that live inside the notch until called.
+          </p>
+        </div>
+
+        <div class="toolbar reveal">
+          <span class="fine-note">Drag any card below on desktop</span>
+          <div class="seg seg--sm">
+            <button type="button" class="seg__btn is-active" id="wg-snap">Snap Grid</button>
+            <button type="button" class="seg__btn" id="wg-lock">Unlocked</button>
+            <button type="button" class="seg__btn" id="wg-reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="widget-board reveal" id="widget-board"></div>
+
+        <!-- Calm minimal bento grid of built-in tools -->
+        <div class="bento reveal" id="gallery-track"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         09 / SYSTEM TELEMETRY & PRIVACY
+         ============================================================ -->
+    <section class="section" id="system-section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">System &amp; Controls <span class="tag tag--green">Free · v1.0.1</span></span>
+          <h2 class="sec-title">Calm awareness, zero noise.</h2>
+          <p class="sec-sub">
+            Live CPU, RAM, GPU, Ping, Gaming FPS, per-app audio mixer, and privacy dots mirrored in real time across the top navigation pill.
+          </p>
+        </div>
+
+        <div class="card sys-card reveal">
+          <div class="sys-metrics">
+            <div><span>CPU</span><strong class="mono-num" id="sys-cpu">22%</strong></div>
+            <div><span>RAM</span><strong class="mono-num" id="sys-ram">41%</strong></div>
+            <div><span>GPU</span><strong class="mono-num" id="sys-gpu">58%</strong></div>
+            <div><span>Ping</span><strong class="mono-num" id="sys-ping">14 ms</strong></div>
+          </div>
+          <div class="toolbar__right">
+            <button type="button" class="btn-soft is-active" id="sys-gaming-btn">Gaming 144 FPS</button>
+            <button type="button" class="btn-soft" id="sys-notif-btn">Test alert</button>
+            <div class="seg seg--sm">
+              <button type="button" class="seg__btn is-active" data-sys-priv="mic">Mic</button>
+              <button type="button" class="seg__btn" data-sys-priv="cam">Cam</button>
+              <button type="button" class="seg__btn" data-sys-priv="rec">Rec</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="three-col reveal">
+          <div class="card">
+            <span class="panel-label">Network per process</span>
+            <div class="bars">
+              <div><span>chrome.exe <b>112 Mb/s</b></span><i><em style="width:78%"></em></i></div>
+              <div><span>discord.exe <b>18 Mb/s</b></span><i><em style="width:34%"></em></i></div>
+              <div><span>cargo.exe <b>9.4 Mb/s</b></span><i><em style="width:20%"></em></i></div>
+            </div>
+          </div>
+          <div class="card">
+            <span class="panel-label">Per-app audio mixer</span>
+            <div class="mixers">
+              <label><span>Browser <b id="mx-v-browser">72%</b></span><input type="range" class="hair-range" data-sys-mix="browser" min="0" max="100" value="72" /></label>
+              <label><span>Discord <b id="mx-v-discord">84%</b></span><input type="range" class="hair-range" data-sys-mix="discord" min="0" max="100" value="84" /></label>
+              <label><span>Spotify <b id="mx-v-spotify">54%</b></span><input type="range" class="hair-range" data-sys-mix="spotify" min="0" max="100" value="54" /></label>
+            </div>
+          </div>
+          <div class="card">
+            <span class="panel-label">Connected feeds</span>
+            <div class="feed-rows">
+              <div><strong>GitHub</strong><span>14-day streak</span></div>
+              <div><strong>Trading 212</strong><span>+2.84% today</span></div>
+              <div><strong>AI Usage</strong><span>Claude · Codex · Gemini · Cursor</span></div>
+              <div><strong>Discord</strong><span>3 in voice room</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         10 / SECURITY ARCHITECTURE
+         ============================================================ -->
+    <section class="section" id="security">
+      <div class="container">
+        <div class="sec-head-split reveal">
+          <div>
+            <span class="eyebrow">Private by Design <span class="tag tag--accent">Vault · Coming in v1.2</span></span>
+            <h2 class="sec-title sec-title--left">Secrets stay native. Never in the WebView.</h2>
+            <p class="sec-sub sec-sub--left">
+              API keys flow straight into Windows Credential Manager inside the Rust backend. Passwords and 2FA codes rest in an AES-256-GCM vault unlocked with PIN or Windows Hello.
+            </p>
+          </div>
+          <svg viewBox="0 0 180 180" width="150" height="150" class="vault-dial" aria-hidden="true">
+            <circle cx="90" cy="90" r="82" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" />
+            <g id="vault-ring-outer"><circle cx="90" cy="90" r="68" fill="none" stroke="#e11d2e" stroke-width="2.5" stroke-dasharray="18 12" /></g>
+            <g id="vault-ring-inner"><circle cx="90" cy="90" r="46" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="10 8" /></g>
+            <circle cx="90" cy="90" r="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
+          </svg>
+        </div>
+
+        <div class="flow-card reveal">
+          <div class="flow-node"><span>Source</span><strong>Your API keys</strong><small>Groq · OpenAI · Claude · Vault</small></div>
+          <div class="flow-sep">→ OS native →</div>
+          <div class="flow-node flow-node--accent"><span>Protected</span><strong>Windows Credential Manager</strong><small>Rust backend only</small></div>
+          <div class="flow-sep flow-sep--block">Blocked</div>
+          <div class="flow-node flow-node--dim"><span>Isolated</span><strong>WebView UI</strong><small>Zero secret exposure</small></div>
+        </div>
+
+        <div class="three-col reveal">
+          <div class="card">
+            <span class="panel-label">TOTP · 2FA</span>
+            <div class="card-mid">
+              <strong class="mono-num big-num" id="bp-totp-code">482 910</strong>
+              <svg viewBox="0 0 44 44" width="42" height="42" class="totp-svg">
+                <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3" />
+                <circle id="bp-totp-ring" cx="22" cy="22" r="18" fill="none" stroke="#e11d2e" stroke-width="3" stroke-dasharray="113" stroke-dashoffset="0" stroke-linecap="round" />
+              </svg>
+            </div>
+            <p class="fine-note">AES-256-GCM vault with QR scanner (Pro).</p>
+          </div>
+          <div class="card">
+            <span class="panel-label">Biometric lock</span>
+            <div class="card-mid">
+              <strong class="big-num" id="bp-hello-state">Locked</strong>
+              <button type="button" class="btn-soft" id="bp-hello-btn">Verify Hello</button>
+            </div>
+            <p class="fine-note">PIN + Windows Hello before reading vault entries.</p>
+          </div>
+          <div class="card">
+            <span class="panel-label">Local-first audio</span>
+            <div class="card-mid"><strong class="big-num">No disk IO</strong></div>
+            <p class="fine-note">15 s RAM buffer &amp; optional <code>WDA_EXCLUDEFROMCAPTURE</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         11 / FEATURE INDEX & PRICING
+         ============================================================ -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Pricing &amp; Roadmap</span>
+          <h2 class="sec-title">Free today. Growing in waves.</h2>
+          <p class="sec-sub">
+            v1.0.1 launches 100% free with the 12 core tools, companions, media controls, and privacy dots. v1.1 adds Dock, Switcher, Calendar, Water &amp; first Pro unlocks; v1.2 adds AI Copilot, Teleprompter, Vault, Widgets &amp; RGB.
+          </p>
+        </div>
+
+        <div class="pricing-grid reveal" id="pricing-grid"></div>
+        <p class="fine-note center" style="margin-top:16px">TODO: Confirm final Pro price, checkout link, and signed installer URL in <code>data.js</code>.</p>
+
+        <div class="index-grid reveal" id="feature-index"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         12 / CALM CLOSING CTA & FOOTER
+         ============================================================ -->
+    <footer class="closing" id="cta">
+      <div class="container closing__inner reveal">
+        <h2 class="closing__title">Ready for your top edge?</h2>
+        <p class="closing__sub">Download AuraNotch for Windows 10 &amp; 11. Lightweight native Rust. Zero ads or tracking.</p>
+        <div class="hero__actions center">
+          <a
+            class="btn btn--primary btn--lg"
+            href="https://github.com/prembevinakatti/notch-website/releases/latest"
+            target="_blank"
+            rel="noreferrer"
+            data-link="download"
+          >
+            Download for Windows
+          </a>
+        </div>
+        <div class="footer-row">
+          <span>AuraNotch v1.0.1 · Windows 10 / 11</span>
+          <nav aria-label="Footer links">
+            <a href="https://github.com/prembevinakatti/notch-website" target="_blank" rel="noreferrer" data-link="github">GitHub</a>
+            <a href="https://prembevinakatti.github.io/notch-website" target="_blank" rel="noreferrer" data-link="docs">Docs</a>
+            <a href="https://github.com/prembevinakatti/notch-website#readme" target="_blank" rel="noreferrer" data-link="privacy">Privacy</a>
+            <a href="https://github.com/prembevinakatti/notch-website/issues" target="_blank" rel="noreferrer" data-link="contact">Contact</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="./data.js" defer></script>
+  <script src="./pet-sprites.js" defer></script>
+  <script src="./notch-os.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
